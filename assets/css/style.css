@@ -495,12 +495,174 @@
   padding-top: 16px;
   border-top: 1px dashed rgba(255, 255, 255, 0.08);
 }
-@media (max-width: 850px) {
-  .experience-grid {
-    grid-template-columns: 1fr;
-  }
+
+/* ── Vertical Timeline Layout ── */
+.exp-timeline {
+  position: relative;
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
 }
 
+.exp-tl-item {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 0 28px;
+  position: relative;
+}
 
+/* Left column: year + dot + connecting line */
+.exp-tl-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  padding-top: 36px;
+}
 
+.exp-tl-year {
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: var(--cyan);
+  letter-spacing: 0.1em;
+  text-align: center;
+  margin-bottom: 12px;
+  opacity: 0.85;
+}
+
+/* Timeline dot */
+.exp-tl-dot {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+/* Active (current) dot — glowing cyan */
+.exp-tl-dot--active {
+  background: var(--cyan);
+  box-shadow: 0 0 0 4px rgba(67, 220, 135, 0.18), 0 0 18px rgba(67, 220, 135, 0.5);
+  animation: tl-pulse 2.2s ease-in-out infinite;
+}
+.exp-tl-dot-ring {
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 2px solid rgba(67, 220, 135, 0.4);
+  animation: tl-ring 2.2s ease-in-out infinite;
+}
+@keyframes tl-pulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(67, 220, 135, 0.18), 0 0 18px rgba(67, 220, 135, 0.45); }
+  50%       { box-shadow: 0 0 0 7px rgba(67, 220, 135, 0.10), 0 0 28px rgba(67, 220, 135, 0.65); }
+}
+@keyframes tl-ring {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.22); }
+}
+
+/* Done dot — muted grey */
+.exp-tl-dot--done {
+  background: #3d5045;
+  border: 2px solid #567060;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.25);
+}
+
+/* Vertical connector line between dots */
+.exp-tl-line {
+  flex: 1;
+  width: 2px;
+  min-height: 28px;
+  margin-top: 8px;
+  background: linear-gradient(to bottom, rgba(67, 220, 135, 0.55), rgba(67, 220, 135, 0.08));
+  border-radius: 2px;
+}
+
+/* Right column: the exp card */
+.exp-tl-item .exp-card {
+  margin-bottom: 28px;
+  margin-top: 12px;
+}
+
+/* ── Card variants ── */
+
+/* Featured card — current role */
+.exp-card--featured {
+  background: linear-gradient(145deg, rgba(20, 34, 52, 0.98), rgba(12, 20, 36, 0.98));
+  border-color: rgba(67, 220, 135, 0.35);
+  box-shadow: 0 8px 32px rgba(67, 220, 135, 0.08), inset 0 1px 0 rgba(67, 220, 135, 0.08);
+}
+.exp-card--featured::before {
+  opacity: 1;
+  height: 4px;
+}
+.exp-card--featured:hover {
+  border-color: rgba(67, 220, 135, 0.65);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.4), 0 0 40px rgba(67, 220, 135, 0.1);
+}
+
+/* Done card — past/completed role */
+.exp-card--done {
+  opacity: 0.78;
+  filter: saturate(0.7);
+  transition: opacity 0.3s ease, filter 0.3s ease, transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.exp-card--done:hover {
+  opacity: 1;
+  filter: saturate(1);
+}
+
+/* Primary icon box */
+.exp-icon-box--primary {
+  background: linear-gradient(135deg, rgba(67, 220, 135, 0.2), rgba(173, 219, 89, 0.12));
+  border-color: rgba(67, 220, 135, 0.45);
+  color: var(--cyan);
+  box-shadow: 0 8px 24px rgba(67, 220, 135, 0.18);
+}
+
+/* Ended badge */
+.exp-badges .badge.ended {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(160, 160, 175, 0.1);
+  color: #a0aab8;
+  border: 1px solid rgba(160, 160, 175, 0.22);
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+/* Full-time role badge */
+.role-badge--fulltime {
+  color: #a5d4b8 !important;
+  border-color: rgba(67, 220, 135, 0.28) !important;
+  background: rgba(67, 220, 135, 0.07) !important;
+}
+
+/* Mobile: collapse left column */
+@media (max-width: 600px) {
+  .exp-tl-item {
+    grid-template-columns: 46px 1fr;
+    gap: 0 16px;
+  }
+  .exp-tl-year {
+    font-size: 0.54rem;
+    writing-mode: vertical-rl;
+    letter-spacing: 0.06em;
+  }
+}
+@media (max-width: 420px) {
+  .exp-tl-item {
+    grid-template-columns: 1fr;
+  }
+  .exp-tl-left { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .exp-tl-dot--active,
+  .exp-tl-dot-ring { animation: none; }
+}
 
